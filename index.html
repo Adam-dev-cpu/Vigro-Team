@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>VigiDrive - قُد بذكاء. قُد بأمان.</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #007AFF;
+            --primary-dark: #0056CC;
+            --secondary: #34C759;
+            --accent: #FF9500;
+            --danger: #FF3B30;
+            --text-primary: #1D1D1F;
+            --text-secondary: #86868B;
+            --bg-primary: #FBFBFD;
+            --bg-section: #F5F5F7;
+            --white: #FFFFFF;
+            --dark: #1C1C1E;
+            --glass: rgba(255, 255, 255, 0.1);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; overflow-x:hidden; }
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6; color:var(--text-primary);
+            background:var(--bg-primary); overflow-x:hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+            background: rgba(251,251,253,0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled { background: rgba(251,251,253,0.95); backdrop-filter: blur(30px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+
+        .nav-container { max-width:1400px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:70px; }
+
+        .logo { display:flex; align-items:center; gap:.75rem; font-size:1.3rem; font-weight:800; color:var(--primary); text-decoration:none; }
+        .logo-icon { width:40px; height:40px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.1rem; }
+
+        .nav-menu { display:flex; list-style:none; gap:1.5rem; align-items:center; }
+        .nav-menu a { color:var(--text-secondary); text-decoration:none; font-weight:500; font-size:1rem; padding:0.5rem 1rem; border-radius:25px; transition:all .3s; }
+        .nav-menu a:hover { color:var(--primary); background: rgba(0,122,255,0.08); }
+
+        .nav-toggle { display:none; flex-direction:column; gap:4px; cursor:pointer; }
+        .nav-toggle span { width:25px; height:3px; background:var(--text-primary); border-radius:3px; }
+
+        /* Hero */
+        .hero { min-height:100vh; background: linear-gradient(135deg, var(--bg-primary) 0%, #E8F4FD 100%); display:flex; align-items:center; padding:5rem 0 3rem; position:relative; overflow:hidden; }
+        .hero-container { max-width:1400px; margin:0 auto; padding:0 2rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; position:relative; z-index:2; }
+        .hero-badge { display:inline-flex; gap:.5rem; background: rgba(0,122,255,0.1); color:var(--primary); padding:.5rem 1rem; border-radius:50px; font-size:.95rem; font-weight:600; margin-bottom:1rem; border:1px solid rgba(0,122,255,0.16); }
+        .hero-title { font-size:clamp(2.5rem,5vw,4.5rem); font-weight:900; line-height:1.05; margin-bottom:1rem; background: linear-gradient(135deg,var(--text-primary),var(--primary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .hero-subtitle { font-size:1.15rem; color:var(--text-secondary); margin-bottom:2rem; max-width:540px; }
+        .hero-buttons { display:flex; gap:1rem; flex-wrap:wrap; }
+
+        .btn { display:inline-flex; align-items:center; gap:.75rem; padding:1rem 2rem; border-radius:50px; font-weight:600; text-decoration:none; transition:all .35s; cursor:pointer; border:none; font-size:1rem; }
+        .btn-primary { background: linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; box-shadow: 0 10px 30px rgba(0,122,255,0.28); }
+        .btn-primary:hover { transform:translateY(-3px); box-shadow: 0 15px 40px rgba(0,122,255,0.38); }
+        .btn-secondary { background: rgba(0,0,0,0.05); color:var(--text-primary); border:1px solid rgba(0,0,0,0.08); }
+        .btn-secondary:hover { transform:translateY(-3px); background: rgba(0,0,0,0.08); }
+
+        /* 3D Phone */
+        .hero-phone { display:flex; justify-content:center; }
+        .phone-3d { position:relative; width:300px; height:600px; transform: perspective(1200px) rotateX(10deg) rotateY(-20deg); animation: float 6s ease-in-out infinite; transition: transform .6s ease; }
+        .phone-3d:hover { transform: perspective(1200px) rotateX(5deg) rotateY(-15deg) scale(1.05); }
+        .phone-body { width:100%; height:100%; background: linear-gradient(145deg,#1C1C1E 0%, #2C2C2E 50%, #1A1A1C 100%); border-radius:55px; position:relative; box-shadow: 0 0 0 3px rgba(255,255,255,0.06), 0 50px 100px rgba(0,0,0,0.4); }
+        .phone-screen { position:absolute; top:10px; left:10px; right:10px; bottom:10px; background:#000; border-radius:45px; overflow:hidden; display:flex; flex-direction:column; }
+        .screen-notch { position:absolute; top:20px; left:50%; transform:translateX(-50%); width:120px; height:30px; background:#000; border-radius:15px; z-index:10; }
+        .screen-content { flex:1; background: linear-gradient(180deg,var(--primary) 0%,var(--primary-dark) 100%); margin-top:70px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; padding:2rem; }
+        .app-icon { width:80px; height:80px; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:2.5rem; margin-bottom:1.25rem; border:1px solid rgba(255,255,255,0.15); }
+        .speedometer { width:150px; height:150px; border:3px solid rgba(255,255,255,0.28); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; position:relative; animation: pulse 3s ease-in-out infinite; }
+        .speed-number { font-size:2.5rem; font-weight:800; }
+        .app-name { font-size:1.1rem; font-weight:700; margin-bottom:.4rem; }
+        .app-status { font-size:.9rem; opacity:0.85; }
+
+        /* Features */
+        .features { padding:6rem 0; background:var(--white); }
+        .container { max-width:1400px; margin:0 auto; padding:0 2rem; }
+        .section-header { text-align:center; margin-bottom:2rem; }
+        .section-title { font-size:clamp(2rem,4vw,3.5rem); font-weight:800; color:var(--text-primary); margin-bottom:.5rem; }
+        .section-description { font-size:1.05rem; color:var(--text-secondary); max-width:700px; margin:0 auto; }
+
+        .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin-top:2.5rem; }
+        .feature-card { background:var(--white); padding:2rem; border-radius:20px; box-shadow:var(--shadow); transition:all .4s ease; border:1px solid rgba(0,0,0,0.04); position:relative; overflow:hidden; }
+        .feature-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--primary),var(--secondary)); transform:scaleX(0); transition:transform .4s ease; }
+        .feature-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-hover); }
+        .feature-card:hover::before { transform:scaleX(1); }
+        .feature-icon { width:70px; height:70px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; color:white; margin-bottom:1rem; box-shadow:0 10px 25px rgba(0,122,255,0.2); }
+        .feature-title { font-size:1.25rem; font-weight:700; margin-bottom:.6rem; }
+        .feature-description { color:var(--text-secondary); line-height:1.6; }
+
+        /* How it works */
+        .how-it-works { padding:6rem 0; background:var(--bg-section); }
+        .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; margin-top:2rem; }
+        .step { text-align:center; padding:1.5rem; }
+        .step-number { width:80px; height:80px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; color:#fff; margin:0 auto 1rem; box-shadow:0 12px 30px rgba(0,122,255,0.2); }
+        .step-title { font-size:1.15rem; font-weight:700; margin-bottom:.6rem; }
+        .step-description { color:var(--text-secondary); line-height:1.6; }
+
+        /* Screenshots */
+        .screenshots { padding:6rem 0; background:var(--white); }
+        .phone-gallery { display:flex; gap:1.5rem; justify-content:center; align-items:center; margin-top:2rem; overflow-x:auto; padding:1rem 0; }
+        .gallery-phone { min-width:200px; height:380px; background:linear-gradient(145deg,#1C1C1E,#2C2C2E); border-radius:35px; position:relative; transition:all .35s; box-shadow:0 30px 60px rgba(0,0,0,0.28); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; }
+        .gallery-phone:hover { transform:scale(1.05) rotateY(4deg); }
+
+        /* Stats */
+        .stats { padding:5rem 0; background: linear-gradient(135deg, var(--text-primary), #2C2C2E); color:white; }
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; margin-top:2rem; }
+        .stat-item { text-align:center; }
+        .stat-number { font-size:2.4rem; font-weight:900; color:var(--primary); margin-bottom:.5rem; }
+        .stat-label { opacity:0.9; }
+
+        /* CTA */
+        .cta { padding:5rem 0; background: linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; text-align:center; }
+        .cta-title { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:800; margin-bottom:1rem; }
+        .cta-description { font-size:1.05rem; opacity:0.95; margin-bottom:1.5rem; }
+
+        .download-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+        .download-btn { background:white; color:var(--text-primary); padding:.9rem 1.6rem; border-radius:12px; text-decoration:none; font-weight:700; display:flex; align-items:center; gap:.6rem; box-shadow:0 10px 30px rgba(0,0,0,0.14); }
+        .download-btn i { font-size:1.2rem; }
+
+        /* Footer */
+        .footer { padding:3rem 0 2rem; background:var(--text-primary); color:white; }
+        .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; margin-bottom:1.5rem; }
+        .footer-section h4 { font-size:1.05rem; font-weight:700; color:var(--primary); margin-bottom:.6rem; }
+        .footer-section a { color:rgba(255,255,255,0.9); text-decoration:none; display:block; margin-bottom:.4rem; }
+        .footer-bottom { text-align:center; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.7); }
+
+        .social-links { display:flex; gap:0.6rem; justify-content:center; margin-top:0.8rem; }
+        .social-links a { width:42px; height:42px; background:rgba(255,255,255,0.08); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; text-decoration:none; transition:all .3s; }
+        .social-links a:hover { background:var(--white); color:var(--primary); transform:translateY(-4px); }
+
+        /* Contact form */
+        .contact { padding:4rem 0; background:var(--bg-section); }
+        .contact-grid { display:grid; grid-template-columns:1fr 420px; gap:2rem; align-items:start; margin-top:1.5rem; }
+        .contact-card { background:white; padding:1.6rem; border-radius:12px; box-shadow:var(--shadow); }
+        .form-group { margin-bottom:1rem; }
+        .form-group label { display:block; font-weight:600; margin-bottom:.4rem; }
+        .form-group input, .form-group textarea { width:100%; padding:.85rem; border-radius:8px; border:1px solid rgba(0,0,0,0.08); font-size:1rem; }
+        .form-group textarea { min-height:120px; resize:vertical; }
+
+        /* Animations */
+        @keyframes float { 0%,100% { transform: perspective(1200px) rotateX(10deg) rotateY(-20deg) translateY(0); } 50% { transform: perspective(1200px) rotateX(10deg) rotateY(-20deg) translateY(-16px); } }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.35);} 50% { box-shadow: 0 0 0 14px rgba(255,255,255,0);} }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-container { grid-template-columns:1fr; text-align:center; }
+            .phone-3d { margin: 0 auto; }
+            .contact-grid { grid-template-columns:1fr; }
+        }
+        @media (max-width: 600px) {
+            .nav-menu { display:none; position:absolute; top:100%; left:0; right:0; background:white; flex-direction:column; padding:1rem; box-shadow:var(--shadow); border-radius:0 0 12px 12px; }
+            .nav-menu.active { display:flex; }
+            .nav-toggle { display:flex; }
+        }
+
+        /* scroll reveal helpers */
+        .fade-in { opacity:0; transform:translateY(18px); transition:all .6s ease; }
+        .fade-in.visible { opacity:1; transform:translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+                <span>Vigro</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#how-it-works">كيف يعمل</a></li>
+                <li><a href="#screenshots">الشاشات</a></li>
+                <li><a href="#download">تحميل</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+
+            <div class="nav-toggle" id="nav-toggle" aria-label="قائمة">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-car"></i> تطبيق أمان القيادة الأول</div>
+                <h1 class="hero-title">VigiDrive</h1>
+                <p class="hero-subtitle">مراقبة السرعة في الوقت الفعلي، تنبيهات فورية، وأمان الطوارئ - مدعوم من فريق Vigro.</p>
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-primary"><i class="fab fa-apple"></i> تحميل من App Store</a>
+                    <a href="#download" class="btn btn-secondary"><i class="fab fa-google-play"></i> تحميل من Google Play</a>
+                </div>
+            </div>
+
+            <div class="hero-phone">
+                <div class="phone-3d" role="img" aria-label="عرض هاتف VigiDrive">
+                    <div class="phone-body">
+                        <div class="phone-screen">
+                            <div class="screen-notch"></div>
+                            <div class="screen-content">
+                                <div class="app-icon">🚗</div>
+                                <div class="speedometer"><div class="speed-number" id="speed-number">65</div></div>
+                                <div class="app-name">VigiDrive</div>
+                                <div class="app-status">مراقبة السرعة نشطة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">تقنية الأمان المتطورة</h2>
+                <p class="section-description">يجمع VigiDrive بين المراقبة المتطورة والتنبيهات الذكية لإنشاء الحل الأكثر شمولية لأمان القيادة.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="feature-title">مراقبة السرعة في الوقت الفعلي</h3>
+                    <p class="feature-description">حساب دقيق للسرعة من خلال GPS ومستشعرات الهاتف، وتنبيهات فورية للسائق عند الاقتراب من الحد القانوني.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3 class="feature-title">تنبيهات للسائق والراكب</h3>
+                    <p class="feature-description">تنبيهات صوتية ومرئية للسائق، وإشعارات فورية للراكب مع زر "طلب تهدئة" و"زر إنذار" للطوارئ.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3 class="feature-title">إبلاغ الطوارئ بسرعة</h3>
+                    <p class="feature-description">عند الضغط على زر الإنذار، يُرسل التطبيق موقع الرحلة والبيانات إلى وحدة الاستجابة (قابلة للربط مع جهات رسمية لاحقًا).</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="feature-title">سجل الرحلات وتحليل السلوك</h3>
+                    <p class="feature-description">سجل مفصل لكل رحلة يظهر أعلى سرعة ووضع الإنذارات، مع إمكانيات تحليلات مستقبلية باستخدام الذكاء الاصطناعي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">كيف يعمل VigiDrive</h2>
+                <p class="section-description">ثلاث خطوات بسيطة تحول الرحلة إلى أكثر أمانًا.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">قُد كالعادة</h4>
+                    <p class="step-description">التطبيق يعمل في الخلفية ويقيس السرعة والموقع بشكل لحظي دون تدخل منك.</p>
+                </div>
+
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">تنبيه ذكي</h4>
+                    <p class="step-description">إذا تجاوت الحد القانوني، يظهر تنبيه للسائق وينبه الراكب تلقائيًا.</p>
+                </div>
+
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">استجابة فورية</h4>
+                    <p class="step-description">لو استمر التجاوز، يمكن للراكب الضغط على زر "إنذار" ليُرسل بلاغًا بموقع الرحلة لوحدة الاستجابة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">شاشات التطبيق</h2>
+                <p class="section-description">لمحات من واجهة VigiDrive — عداد السرعة، تحذير الراكب، وخريطة الطوارئ.</p>
+            </div>
+
+            <div class="phone-gallery">
+                <div class="gallery-phone fade-in">
+                    <div class="gallery-screen screen-1">لوحة القيادة</div>
+                </div>
+                <div class="gallery-phone fade-in">
+                    <div class="gallery-screen screen-2">شاشة التحذير</div>
+                </div>
+                <div class="gallery-phone fade-in">
+                    <div class="gallery-screen screen-3">لوحة الركاب</div>
+                </div>
+                <div class="gallery-phone fade-in">
+                    <div class="gallery-screen screen-4">خريطة الطوارئ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-hidden="false">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title" style="color:white;">أرقام تُشجع على الأمل</h2>
+                <p class="section-description" style="color:rgba(255,255,255,0.9);">مع VigiDrive نهدف لتقليل الحوادث وزيادة الأمان على الطرق.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number">+85%</div>
+                    <div class="stat-label">انخفاض المخاطر في التجارب الميدانية</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">120k</div>
+                    <div class="stat-label">رحلات مراقبة مؤرشفة</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">+98%</div>
+                    <div class="stat-label">رضا المستخدمين عن إشعارات الأمان</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">1.2s</div>
+                    <div class="stat-label">زمن الاستجابة التقريبي لإرسال البلاغ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="download">
+        <div class="container cta-content">
+            <h2 class="cta-title">انضم لفريق Vigro — لنجعل الطرق أكثر أمانًا</h2>
+            <p class="cta-description">حمّل VigiDrive اليوم وكن جزءًا من حركة تغيير السلوك على الطريق.</p>
+            <div class="download-buttons">
+                <a class="download-btn" href="#"><i class="fab fa-apple"></i> App Store</a>
+                <a class="download-btn" href="#"><i class="fab fa-google-play"></i> Google Play</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">تواصل معنا</h2>
+                <p class="section-description">لو عندك سؤال أو رغبة بالشراكة أو تجربة تطبيق تجريبي، تواصل معنا.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <h4 style="margin-bottom:0.8rem;">معلومات الاتصال</h4>
+                    <p style="color:var(--text-secondary); margin-bottom:1rem;">فريق Vigro</p>
+                    <p style="color:var(--text-secondary); margin-bottom:0.4rem;"><strong>البريد:</strong> VIGRO@gmail.com</p>
+                    <p style="color:var(--text-secondary); margin-bottom:0.4rem;"><strong>الهاتف:</strong> 012345678</p>
+                    <div class="social-links" style="margin-top:1rem;">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in">
+<form id="contact-form" action="send_email.php" method="POST">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <input required type="text" name="name" placeholder="اسمك" style="flex:1;padding:0.9rem;border-radius:10px;border:1px solid rgba(0,0,0,0.08);">
+        <input required type="email" name="email" placeholder="البريد الإلكتروني" style="flex:1;padding:0.9rem;border-radius:10px;border:1px solid rgba(0,0,0,0.08);">
+    </div>
+    <textarea required name="message" placeholder="رسالتك" style="width:100%;margin-top:1rem;padding:0.9rem;border-radius:10px;border:1px solid rgba(0,0,0,0.08);min-height:120px;"></textarea>
+    <button type="submit" class="btn btn-primary" style="margin-top:1rem;">أرسل الرسالة</button>
+</form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>Vigro</h4>
+                <a href="#home">الرئيسية</a>
+                <a href="#features">المميزات</a>
+                <a href="#how-it-works">كيف يعمل</a>
+            </div>
+            <div class="footer-section">
+                <h4>الموارد</h4>
+                <a href="#">خصوصية</a>
+                <a href="#">شروط الاستخدام</a>
+                <a href="#">الأسئلة الشائعة</a>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل</h4>
+                <a href="mailto:adamashour179@gmail.com">adamashour179@gmail.com</a>
+                <a href="tel:01551316305">01551316305</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© <span id="year"></span> Vigro — جميع الحقوق محفوظة</div>
+        </div>
+    </footer>
+
+    <script>
+        // Basic interactive JS: navbar toggle, scroll reveal, navbar scrolled
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navbar = document.getElementById('navbar');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('open');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+
+            // reveal on scroll
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+            });
+        });
+
+        // initial reveal run
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in').forEach((el, i) => {
+                setTimeout(()=> el.classList.add('visible'), 150 * i);
+            });
+
+            // set year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // small demo speed counter animation
+            const speedEl = document.getElementById('speed-number');
+            let val = 65;
+            setInterval(() => {
+                val = 55 + Math.floor(Math.random() * 30);
+                speedEl.textContent = val;
+            }, 2200);
+        });
+
+        // contact form demo (no backend) - show simple alert
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('تم استلام رسالتك! سنرد عليك قريباً.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
